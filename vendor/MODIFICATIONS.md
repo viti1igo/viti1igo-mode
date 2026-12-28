@@ -4,7 +4,9 @@ Vendored skills are kept close to upstream so updates stay easy. Adaptation
 to this research workflow happens in the original router/playbooks
 (`skills/viti1igo-mode/`), not by rewriting upstream text:
 
-- Stage mapping: pstack how/why/teach = Stage 1 learn-first; architect/
+- Stage mapping: pstack in-your-own-words = Stage 1 playback gate
+  (adapted original in `skills/in-your-own-words`: research playback,
+  human confirmation, Vietnamese gloss); how/why/teach = Stage 1 learn-first; architect/
   arena/interrogate = Stage 2; tdd/deslop = Stage 3; swarm feeds
   verification-swarm with Cursor CLI agents on included pools, no API spend.
 - Matt Pocock grill/to-spec run before pipeline builds; handoff at session end.

@@ -24,7 +24,7 @@ All SKILL.md text in this repo is original writing for a research workflow.
 
 | Source | Licence | Vendored | Notes |
 |---|---|---|---|
-| cursor/plugins pstack (Lauren Tan) | MIT | how, why, teach, figure-it-out, show-me-your-work, architect, arena, interrogate, tdd, swarm | deslop is cursor-team-kit; original deslop skill kept |
+| cursor/plugins pstack (Lauren Tan) | MIT | in-your-own-words, how, why, teach, figure-it-out, show-me-your-work, architect, arena, interrogate, tdd, swarm, create-verification-skill, maintain-verification-skill, blast-radius, benchmark-checklist, unslop, technical-writing | deslop is cursor-team-kit; original deslop skill kept |
 | mattpocock/skills | MIT | grill-with-docs, grill-me, to-spec, tdd, research, handoff | |
 | affaan-m/ECC | MIT | deep-research, verification-loop, eval-harness, agent-harness-construction, scientific-thinking-literature-review | single skills only |
 | Yuan1z0825/nature-skills | Apache-2.0 | nature-writing, nature-figure, nature-statistics, nature-ref-verifier | figures4papers/gallery excluded, licence unclear |

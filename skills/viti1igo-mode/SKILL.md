@@ -12,8 +12,11 @@ if unavailable, say so plainly.
 
 ## Start
 
-1. Open a todo list. First item: restate the task, the deliverable, and
-   what "done" must prove.
+1. `in-your-own-words` first: play back problem, deliverable, plan,
+   constraints, and what "done" must prove, in plain words (simple
+   Vietnamese gloss for English prompts). Wait for the human's
+   confirmation before acting. Then open a todo list from the
+   confirmed playback.
 2. Pick one playbook from `playbooks/` (investigation, replication-audit,
    pipeline-build, code-audit, bug-fix, analysis-run, writing, figures,
    overnight) and copy its steps, including its skill routing, into the
@@ -22,7 +25,8 @@ if unavailable, say so plainly.
 
 ## Stages and routing
 
-1. Plan — learn first. Code: `how-code-works` -> `why-code-exists` ->
+1. Plan — learn first. Playback: `in-your-own-words`, confirmed by
+   the human before anything runs. Code: `how-code-works` -> `why-code-exists` ->
    `teach-it-simply`, `graphify` for architecture. Literature:
    `nature-academic-search`, `literature-search`, `nature-reader`,
    `nature-paper-card`, `deep-research` (vendor/ecc). Big/unattended:

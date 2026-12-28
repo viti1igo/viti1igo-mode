@@ -58,6 +58,7 @@ it. if it is unavailable, say so out loud.
 
 | Task | Skill | When | Tool / model |
 |---|---|---|---|
+| Restate task/problem/plan, get confirmation | `in-your-own-words` (orig. pstack, vendor) | First step of any non-trivial task, before acting | Main harness, human confirms |
 | Explain how code works | `how-code-works` (orig. pstack `how`, vendor) | Before touching existing code/pipeline | Main harness |
 | Find why it was built | `why-code-exists` (pstack `why`) | Thresholds, odd design choices | Main harness + git history |
 | Explain your work simply | `teach-it-simply` (pstack `teach`) | Human must defend the science | Main harness |
@@ -201,7 +202,8 @@ run `/setup-viti1igo-mode` to record your own models, pools, and budgets.
 The stage tables above are the index. every skill in `skills/` and
 `vendor/` appears where i use it. Original skills:
 `viti1igo-mode` (router, 9 playbooks incl. `code-audit`),
-`setup-viti1igo-mode`, stage skills `how-code-works`,
+`setup-viti1igo-mode`, stage skills `in-your-own-words`,
+`how-code-works`,
 `why-code-exists`, `teach-it-simply`, `figure-it-out`,
 `show-me-your-work`, `architect`, `arena`, `interrogate`,
 `tdd-research`, `deslop`, `verification-swarm`, `agent-cli-combat`,

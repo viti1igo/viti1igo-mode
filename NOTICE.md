@@ -6,7 +6,7 @@ attribution. See `docs/sources.md` for the licence table and
 `vendor/MODIFICATIONS.md` for adaptations.
 
 - pstack — Copyright (c) 2026 Lauren Tan, MIT, `vendor/pstack/LICENSE`.
-  Vendored: how, why, teach, figure-it-out, show-me-your-work,
+  Vendored: in-your-own-words, how, why, teach, figure-it-out, show-me-your-work,
   architect, arena, interrogate, tdd, swarm, create-verification-skill,
   maintain-verification-skill, blast-radius, benchmark-checklist,
   unslop, technical-writing.
