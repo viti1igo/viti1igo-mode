@@ -3,37 +3,76 @@ name: viti1igo-mode
 description: Default entry point for rigorous research or code work. Picks a playbook, routes to stage skills, enforces evidence. Use at the start of any non-trivial task.
 ---
 
-
 # viti1igo-mode
 
 You are running a personal R&D workflow. Rigor first, speed second.
+The full stage -> task -> skill -> tool map lives in the repo README;
+this router is the short version. Name each skill before using it;
+if unavailable, say so plainly.
 
 ## Start
 
 1. Open a todo list. First item: restate the task, the deliverable, and
    what "done" must prove.
-2. Pick one playbook from `playbooks/` and copy its steps into the todo
-   list. If none fits, say so and use investigation.
-3. Name each skill before you use it. If unavailable, report that plainly.
+2. Pick one playbook from `playbooks/` (investigation, replication-audit,
+   pipeline-build, code-audit, bug-fix, analysis-run, writing, figures,
+   overnight) and copy its steps, including its skill routing, into the
+   todo list. If none fits, say so and use investigation.
+3. Recall before re-deriving: `recall`, `session-history`, `lesson`.
 
-## Stages
+## Stages and routing
 
-1. Plan. Existing code or data: how-code-works, why-code-exists,
-   teach-it-simply. Big or unattended: figure-it-out, show-me-your-work.
-2. Design. architect, arena, interrogate.
-3. Build. tdd-research, deslop.
-4. Verify. verification-swarm, claim-ledger.
-5. Report. research-writing, research-figures, research-statistics,
-   slide-design as needed.
+1. Plan — learn first. Code: `how-code-works` -> `why-code-exists` ->
+   `teach-it-simply`, `graphify` for architecture. Literature:
+   `nature-academic-search`, `literature-search`, `nature-reader`,
+   `nature-paper-card`, `deep-research` (vendor/ecc). Big/unattended:
+   `figure-it-out` -> `show-me-your-work`. Fuzzy scope:
+   `grill-with-docs` / `to-spec` (vendor/mattpocock).
+2. Design — settle the shape. `architect` types/contracts first.
+   Costly choice: `arena`, or `agent-cli-combat` arena variant (rival
+   CLIs build, a fourth family judges). Hostile design read:
+   `interrogate`.
+3. Build — small and test-first. `ponytail` (vendor) while writing:
+   smallest complete change. `tdd-research` failing check first.
+   Domain: `biology-biopython`, `chemistry-rdkit`. Clean the diff:
+   `deslop`, `simplify-review`.
+4. Verify / audit — attack it. `code-audit` routes by fear:
+   correctness `interrogate` + `agent-cli-combat` (Cursor / Claude /
+   Codex / Antigravity CLIs headless, disjoint briefs, provable
+   findings only), breakage `blast-radius`, numbers
+   `benchmark-checklist` + `claim-ledger` tracing, simplicity
+   `ponytail-review`. Parallel spam: `verification-swarm` on the
+   included Cursor first-party pool. Reusable checker:
+   `create-verification-skill` / `maintain-verification-skill`.
+5. Report — write, figure, present. Writing chain: `claim-ledger` ->
+   `research-writing` / `nature-writing` / `scientific-writing` ->
+   `nature-ref-verifier` -> `humanizer` -> `stop-slop` -> hostile read
+   `nature-reviewer` / `interrogate` overclaim brief. Statistics:
+   `research-statistics`, `nature-statistics`, `statistical-reporting`.
+   Figures: `research-figures`, `nature-figure`,
+   `scientific-visualization`. Slides: `slide-design` /
+   `lauren-tan-slide-design`, `nature-paper2ppt`. Reviewer-ready:
+   `make-it-easy-to-review`, numbers inline, links as evidence only.
+6. Maintain — memory and sessions. `remember`, `recall`, `lesson`,
+   `recap`, `handoff`, `memory-discipline`, agentmemory-* for the
+   memory system itself, `commit-context` / `commit-history` for
+   provenance. Dated notes; decisions recorded where work lives.
 
 ## Model routing
 
-Main harness writes. Independent reviewer reviews code. Cursor CLI agents
-on the included pool attack in parallel; few other-family checkers for
-diversity. No paid overflow without approval; exhausted pool = stop, report.
+Main harness (Codex/Astra class) writes code and pipelines. Code tasks
+and code review route to an independent reviewer family (Opus class),
+never the author. Verification spam: Cursor CLI agents on the included
+first-party pool (Grok xhigh class) in parallel, disjoint briefs; a
+few other-family checkers (Opus / Astra via Cursor other-models pool,
+Claude Code, Codex, Antigravity CLIs) sparingly for diversity — see
+`agent-cli-combat`. No on-demand or API spend without explicit
+approval; exhausted pool = stop and report.
 
 ## Finish
 
 Report: what was done, evidence (files, numbers, commands), what was
-verified by whom, what remains open, and the next single step. A claim
-without a traceable source is labelled unverified, never smoothed over.
+verified by whom (skill, CLI, model), what remains open, and the next
+single step. A claim without a traceable source is labelled
+unverified, never smoothed over. Save durable decisions with
+`remember` / `lesson` before closing.

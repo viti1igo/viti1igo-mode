@@ -27,25 +27,127 @@ Start non-trivial work with `/viti1igo-mode <task>`. It picks a playbook,
 opens a todo list, names each skill before using it, and ends with evidence,
 not adjectives.
 
-## Stages
+## Stages — detailed skill map (2026-12-28)
 
-1. Plan — learn the code first: `how-code-works` -> `why-code-exists` ->
-   `teach-it-simply`. Plan big or unattended work:
-   `figure-it-out` -> `show-me-your-work`.
-2. Design — settle the shape: `architect` -> `arena` -> `interrogate`.
-3. Build — `tdd-research`, then `deslop` the diff.
-4. Test — `create-verification-skill` -> `swarm` /
-   `verification-swarm`; `blast-radius` -> `benchmark-checklist`;
-   `interrogate` for hostile review. Vendored pstack originals in
-   `vendor/pstack/`, plus `maintain-verification-skill`, `unslop`,
-   `technical-writing`.
-5. Deploy / report — `make-it-easy-to-review`: summary a busy reviewer
-   can check without opening links, then babysit comments and conflicts.
-   Report with `claim-ledger`, `research-writing`, `research-figures`,
-   `research-statistics`, `slide-design`.
-6. Maintain — no skills on the pstack map; here the memory/session
-   skills (`remember`, `recall`, `lesson`, `recap`, `handoff`,
-   agentmemory-*) and dated notes keep the next session honest.
+Every skill in this repo is mapped below: stage -> task -> skill ->
+when to use -> tool/model. `skills/` is canonical (original skills plus
+the owner's full local hub); `vendor/` holds attributed third-party
+originals. Name the skill before using it; if unavailable, say so.
+
+### Stage 1 — Plan: learn the code, literature, and scope first
+
+| Task | Skill | When | Tool / model |
+|---|---|---|---|
+| Explain how code works | `how-code-works` (orig. pstack `how`, vendor) | Before touching existing code/pipeline | Main harness |
+| Find why it was built | `why-code-exists` (pstack `why`) | Thresholds, odd design choices | Main harness + git history |
+| Explain your work simply | `teach-it-simply` (pstack `teach`) | Human must defend the science | Main harness |
+| Architecture / file relationships | `graphify` | Whole-repo questions, graph exists | Main harness |
+| Plan big / unattended job | `figure-it-out` -> `show-me-your-work` (also vendor/pstack) | Overnight, multi-unit work | Main harness, decision log |
+| Grill a fuzzy plan | `grill-me`, `grill-with-docs` (vendor/mattpocock) | Scope unclear, docs exist | Main harness |
+| Spec before tickets/code | `to-spec` (vendor/mattpocock) | Costly build, shared understanding | Main harness |
+| Literature search | `nature-academic-search`, `literature-search`, `deep-research` + `scientific-thinking-literature-review` (vendor/ecc), `research` (vendor/mattpocock) | New question, systematic review, broad sweep | Main harness |
+| Get full text lawfully | `nature-downloader` | Paper behind paywall, OA route | Main harness |
+| Read a paper deeply | `nature-reader`, `nature-paper-card`, `nature-literature-pipeline` | One paper / a reading queue | Main harness |
+| Citations for claims | `nature-citation` | Claim needs a source | Main harness |
+| Hypothesis | `hypothesis-formulation` | Testable competing explanations | Main harness |
+| Recall past decisions | `recall`, `session-history`, `recap`, `lesson`, `commit-context`, `commit-history` | Before re-deriving settled work | agentmemory |
+| Find a skill / prompt | `skill-lookup`, `prompt-lookup` | Missing piece is a skill/prompt | prompts.chat registry |
+
+### Stage 2 — Design: settle the shape, rival versions combat
+
+| Task | Skill | When | Tool / model |
+|---|---|---|---|
+| Sketch types/contracts first | `architect` (also vendor/pstack) | Before writing code | Main harness (Astra class) |
+| Rival designs, pick on evidence | `arena` (also vendor/pstack) | Costly/uncertain choice | 2–3 models, same inputs |
+| Rival CLIs build, fourth judges | `agent-cli-combat` arena variant | Design choice worth real pool | Codex vs Claude vs Cursor CLI, judge = other family |
+| Attack the design | `interrogate` (also vendor/pstack) | Before building on it | Other-family models |
+| Research workflow frame | `research-workflow`, `researchclaw`, `a-evolve` | Analysis project / autonomous pipeline | Main harness |
+| Harness construction | `agent-harness-construction` (vendor/ecc), `setup-viti1igo-mode` | New project/machine setup | Main harness |
+
+### Stage 3 — Build: small, test-first, domain skills
+
+| Task | Skill | When | Tool / model |
+|---|---|---|---|
+| Smallest complete change | `ponytail` (vendor, lite/full/ultra) | While writing any code | Main harness; lazy senior dev mode |
+| Failing check first | `tdd-research`; `tdd` (vendor/pstack + mattpocock) | Pipeline stage, bug fix, pure code | Main harness |
+| Bioinformatics | `biology-biopython` | Sequences, BLAST, phylogenetics | Main harness |
+| Chemistry | `chemistry-rdkit` | Molecules, descriptors, fingerprints | Main harness |
+| Strip AI junk from diff | `deslop`; `unslop` (vendor/pstack) for prose | After build, before audit | Main harness |
+| Half the steps, same proof | `simplify-review` | Process feels agent-inflated | Independent reviewer |
+
+### Stage 4 — Verify / audit: agents attack, numbers trace
+
+| Task | Skill | When | Tool / model |
+|---|---|---|---|
+| Route the audit by fear | `code-audit` | Any "audit/review this code" | Router; see its table |
+| Hostile correctness attack | `interrogate` | Diff/design/claim that matters | Other-family models |
+| CLI combat (arena for verification) | `agent-cli-combat` | Before reporting; agreement feels too easy | Cursor CLI spam + Claude/Codex/Antigravity checkers, disjoint briefs |
+| Parallel verification spam | `verification-swarm`; `swarm` (vendor/pstack) | Many failure classes at once | Cursor CLI, included first-party pool (Grok xhigh), `--trust` headless |
+| Simplicity / quality audit | `ponytail-review` (vendor) | Over-engineering, harsh structural review (thermo-nuclear equivalent with `interrogate` structure brief) | Independent reviewer (Opus class) |
+| What could this break | `blast-radius` (vendor/pstack) | Callers, downstream figures/claims | Main + checker |
+| Sanity-check speed/scale numbers | `benchmark-checklist` (vendor/pstack) | Performance claim | Main harness |
+| Build/keep a reusable checker | `create-verification-skill`, `maintain-verification-skill` (vendor/pstack) | App/pipeline checked repeatedly | Main harness |
+| Eval / verification loop | `eval-harness`, `verification-loop` (vendor/ecc) | Agent output quality gates | Main harness |
+| Claim-by-claim evidence | `claim-ledger` | Audit, manuscript, report | Main harness |
+| Verify references | `nature-ref-verifier` | Before submission | Main harness |
+| Mock peer review | `nature-reviewer` | Manuscript pre-submission | Independent model |
+
+### Stage 5 — Report: writing, statistics, figures, slides
+
+Writing chain, in order — science first, anti-slop last:
+
+| Task | Skill | When | Tool / model |
+|---|---|---|---|
+| Draft manuscript sections | `research-writing` (router) -> `nature-writing` | Nature-style argument/sections | Main harness |
+| IMRAD structure, reporting guidelines | `scientific-writing` | Academic manuscript | Main harness |
+| Proposal / research plan | `nature-proposal-writer` | Grant, opening report | Main harness |
+| Methods/docs in full detail | `technical-writing` (vendor/pstack) | Reproducibility, handover | Main harness |
+| Polish / translate / tighten | `nature-polishing` | Existing prose, facts preserved | Main harness |
+| Reviewer response | `nature-response` | Revision letter | Main harness |
+| Data/code availability | `nature-data` | Submission statements, FAIR | Main harness |
+| Paper -> patent draft | `nature-paper-to-patent` | Invention disclosure | Main harness |
+| Shared nature references | `nature-shared` | Support package for nature-* | — |
+| Remove AI tells | `humanizer` -> `stop-slop` -> `unslop` | Final pass only | Main harness |
+| Hostile overclaim read | `interrogate` / `agent-cli-combat` overclaim brief | Before sending to supervisor/journal | Other family |
+| Statistics for claims | `research-statistics`, `nature-statistics`, `statistical-reporting` | Effect sizes, uncertainty, APA reporting | Main harness |
+| Publication figures | `research-figures`, `nature-figure`, `scientific-visualization` | One message, traced data, stats on figure | Main harness |
+| Diagrams / design polish | `mermaid-theme` (plugin), `impeccable`, `graphify` | Flowcharts, UI/design critique | Main harness |
+| Slides, whiteboard language | `slide-design`, `lauren-tan-slide-design` | White canvas, lowercase handwritten, one claim/slide | Main harness |
+| Paper/image -> editable PPTX | `nature-paper2ppt`, `nature-image2ppt` | Rebuild slides as objects | Main harness |
+| Reviewer-ready summary | `make-it-easy-to-review` | Report/PR a busy human checks without opening links; numbers inline | Main harness |
+| Experiment log | `nature-experiment-log` | Dated run records | Main harness |
+
+### Stage 6 — Maintain: memory, sessions, provenance
+
+No skills on the pstack map; here memory keeps the next session honest.
+
+| Task | Skill | When | Tool / model |
+|---|---|---|---|
+| Save / search memory | `remember`, `recall`, `forget` (confirm first) | Decisions, corrections | agentmemory |
+| Lessons from corrections | `lesson`, `memory-discipline` | User corrects; session loop | agentmemory |
+| Session resume / summary | `handoff` (skills/ + vendor/mattpocock variant), `recap`, `session-history` | Resume, "what did we do" | agentmemory |
+| Commit provenance | `commit-context`, `commit-history` | Why is this line like this | git + agentmemory |
+| Memory system itself | `agentmemory-agents`, `agentmemory-architecture`, `agentmemory-config`, `agentmemory-hooks`, `agentmemory-mcp-tools`, `agentmemory-rest-api`, `write-agentmemory-skill` | Install/configure/extend agentmemory | Main harness |
+| Placeholder | `learned` | Empty in the local hub, kept as-is | — |
+
+### Agent CLI combat — who attacks whom
+
+The author never grades their own work. Defaults (override in
+`setup-viti1igo-mode`); full rules in `skills/agent-cli-combat`:
+
+| CLI | Headless call | Role | Pool rule |
+|---|---|---|---|
+| Cursor CLI | `cursor-agent --trust -p "<brief>" --model grok-4.7-xhigh-fast` | Spam attacker, parallel disjoint briefs | Included first-party pool; burn first |
+| Cursor CLI other-family | `--model claude-opus-5-6-max` / `--model gpt-6.3-astra-max` | Diversity checker, 1–2 runs | Other-models pool at API rates; sparing |
+| Claude Code | `claude -p "<brief>"` | Independent code reviewer (Opus class) | Subscription; never the author |
+| Codex | `codex exec "<brief>"` | Rival builder, attacks by rebuilding | Subscription (Astra class) |
+| Antigravity | `agy -p "<brief>"` (verify flag on machine) | Extra family, claims/documents | Subscription |
+
+Rules: freeze the target, disjoint briefs per failure class,
+provable findings only, attackers read-only, no author's conclusion
+upfront, log date/CLI/model/brief/verdict. No on-demand or API spend
+without explicit approval; exhausted pool stops that combatant and
+the report says so.
 
 ## Model routing (defaults, override in setup)
 
@@ -73,48 +175,33 @@ Run `/setup-viti1igo-mode` to record your models, pools, and budgets.
 
 ## Skill index (2026-12-28)
 
-Original stage skills in `skills/`: `viti1igo-mode` (router),
-`setup-viti1igo-mode`, `how-code-works`, `why-code-exists`,
-`teach-it-simply`, `figure-it-out`, `show-me-your-work`, `architect`,
-`arena`, `interrogate`, `tdd-research`, `deslop`, `verification-swarm`,
-`claim-ledger`, `research-workflow`, `research-writing`,
+The stage tables above are the index: every skill in `skills/` and
+`vendor/` appears exactly where it is used. Original skills:
+`viti1igo-mode` (router, 9 playbooks incl. `code-audit`),
+`setup-viti1igo-mode`, stage skills `how-code-works`,
+`why-code-exists`, `teach-it-simply`, `figure-it-out`,
+`show-me-your-work`, `architect`, `arena`, `interrogate`,
+`tdd-research`, `deslop`, `verification-swarm`, `agent-cli-combat`,
+`code-audit`, `claim-ledger`, `research-workflow`, `research-writing`,
 `research-figures`, `research-statistics`, `slide-design`,
-`simplify-review`.
+`simplify-review`, `make-it-easy-to-review`.
 
-The owner's full local skills hub (55 entries) is now included in
-`skills/` as the canonical local copies, grouped by purpose:
-
-- Literature and reading: `nature-academic-search`, `nature-citation`,
-  `nature-downloader`, `nature-literature-pipeline`, `nature-paper-card`,
-  `nature-reader`, `nature-ref-verifier`, `literature-search`
-- Writing and review: `nature-writing`, `nature-polishing`,
-  `nature-response`, `nature-reviewer`, `nature-proposal-writer`,
-  `nature-paper-to-patent`, `scientific-writing`, `humanizer`, `stop-slop`
-- Figures, slides, data: `nature-figure`, `nature-image2ppt`,
-  `nature-paper2ppt`, `nature-data`, `nature-experiment-log`,
-  `nature-shared`, `scientific-visualization`, `lauren-tan-slide-design`,
-  `impeccable`, `mermaid-theme` (plugin, no SKILL.md), `graphify`
-- Statistics and domain science: `nature-statistics`,
-  `statistical-reporting`, `hypothesis-formulation`, `biology-biopython`,
-  `chemistry-rdkit`, `researchclaw`, `a-evolve`
-- Memory and sessions: `agentmemory-agents`, `agentmemory-architecture`,
-  `agentmemory-config`, `agentmemory-hooks`, `agentmemory-mcp-tools`,
-  `agentmemory-rest-api`, `write-agentmemory-skill`, `memory-discipline`,
-  `remember`, `recall`, `forget`, `lesson`, `recap`, `handoff`,
-  `session-history`, `commit-context`, `commit-history`, `learned`
-  (empty placeholder in the hub)
-- Lookup: `prompt-lookup`, `skill-lookup` (prompts.chat registry)
-
-Vendored in `vendor/` (not in the local hub): pstack stage skills,
-mattpocock process skills, ECC research/verification skills, and
-`ponytail` + `ponytail-review` for code simplification audits.
-Duplicates between the hub and `vendor/` were removed; the local hub
-copy in `skills/` is canonical.
+The owner's full local skills hub (55 entries) is included in
+`skills/` as canonical copies: 20 `nature-*`, 17 agentmemory/session,
+9 AutoResearchClaw/domain, `humanizer`, `stop-slop`, `graphify`,
+`impeccable`, `mermaid-theme`, `learned`,
+`lauren-tan-slide-design`, `prompt-lookup`, `skill-lookup`.
+Vendored in `vendor/`: pstack stage skills, mattpocock process
+skills, ECC research/verification skills, `ponytail` +
+`ponytail-review`, `nature-skills` licence. Duplicates removed; the `skills/` copy is canonical.
+Attribution in `NOTICE.md`, licences in `docs/sources.md`, adaptations
+in `vendor/MODIFICATIONS.md`.
 
 Stage map check (2026-12-28): the video's stage 4 skills
 (create-verification-skill, swarm, blast-radius, benchmark-checklist,
-interrogate) are all in pstack (60 skills) and now vendored here.
+interrogate) are all in pstack and vendored here.
 thermo-nuclear-code-quality-review and the stage 5 PR skills
 (make-pr-easy-to-review, babysit, fix-merge-conflicts, get-pr-comments)
-are not in pstack; they belong to other Cursor plugins. Stage 5 is
-covered here by the original `make-it-easy-to-review` adaptation.
+are not in pstack; they belong to other Cursor plugins. Their jobs are
+covered here by `ponytail-review` + `interrogate` structure brief
+(harsh review) and `make-it-easy-to-review` (reviewer-ready report).
