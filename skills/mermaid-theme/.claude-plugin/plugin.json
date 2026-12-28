@@ -1,0 +1,6 @@
+{
+  "name": "mermaid-theme",
+  "version": "0.1.0",
+  "description": "Static dark-blue and gold backdrop from a user-supplied image, for the Desktop app's Code tab",
+  "author": { "name": "Axel Nguyen" }
+}
