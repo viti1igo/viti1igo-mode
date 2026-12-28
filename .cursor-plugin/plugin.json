@@ -1,0 +1,24 @@
+{
+  "name": "viti1igo-mode",
+  "displayName": "viti1igo-mode",
+  "version": "0.1.0",
+  "description": "Personal R&D workflow: learn code first, settle the shape, build small, verify with a swarm, report with numbers.",
+  "author": {
+    "name": "viti1igo"
+  },
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "workflow",
+    "verification",
+    "skills"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "research",
+    "review",
+    "planning"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/"
+}
