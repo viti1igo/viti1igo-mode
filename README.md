@@ -1,13 +1,24 @@
 # viti1igo-mode
 
-A personal R&D plugin: rigorous research and code work with agents you can
-actually verify. One entry skill routes a task to a playbook, then to small
-skills. The goal is less output, with proof.
+hi, i'm [@viti1igo](https://x.com/viti1igo). this is how i do research
+with coding agents.
 
-Like pstack and mattpocock/skills: a plugin repo containing vendored
-third-party skills (MIT/Apache-2.0, attribution in `NOTICE.md`, licence
-table in `docs/sources.md`, adaptations in `vendor/MODIFICATIONS.md`)
-modified for a research workflow, plus original skills in `skills/`.
+i kept collecting skills. a folder here, a plugin there, some prompt i
+liked on a tuesday and forgot by friday. the work still came out uneven.
+an agent would write a pipeline i could not explain, or a paragraph that
+sounded sure of itself and traced back to nothing. so i put the whole
+setup in one repo and made the rules explicit.
+
+the shape comes from pstack and mattpocock/skills. i took the skills i
+actually use, changed them for research work, and kept the originals in
+`vendor/` with attribution in `NOTICE.md` and licences in
+`docs/sources.md`. my own skills live in `skills/`, next to the full
+local hub i work from every day. `vendor/MODIFICATIONS.md` says what i
+changed and why.
+
+one entry skill, `/viti1igo-mode`, routes a task to a playbook. the
+playbook picks small skills and names each one before it runs. i want
+less output than agents usually give me. i want output i can check.
 
 ## Install
 
@@ -23,16 +34,25 @@ Codex global context: merge `docs/codex-global-agents.md` into
 
 ## Use
 
-Start non-trivial work with `/viti1igo-mode <task>`. It picks a playbook,
-opens a todo list, names each skill before using it, and ends with evidence,
-not adjectives.
+i start anything non-trivial with `/viti1igo-mode <task>`. it picks a
+playbook, opens a todo list, and names each skill before using it. the
+run ends with evidence. if a result cannot point at a file, a run log,
+or a ledger entry, i treat it as a draft, however confident it sounds.
 
-## Stages — detailed skill map (2026-12-28)
+## Stages: detailed skill map (2026-12-28)
 
-Every skill in this repo is mapped below: stage -> task -> skill ->
-when to use -> tool/model. `skills/` is canonical (original skills plus
-the owner's full local hub); `vendor/` holds attributed third-party
-originals. Name the skill before using it; if unavailable, say so.
+i work in six stages. first i learn the code and the literature before i
+touch anything. then i settle the shape of the thing, sometimes by
+letting rival versions fight it out. i build small, with a failing check
+first. i verify by sending other agents at the result, because the
+author grading their own work has never once convinced me. then i write
+it up, and the memory skills keep the next session from re-deriving what
+i already settled.
+
+every skill in this repo sits in the tables below: stage, task, skill,
+when i reach for it, and which tool runs it. `skills/` is canonical.
+`vendor/` holds the third-party originals. name the skill before using
+it. if it is unavailable, say so out loud.
 
 ### Stage 1 — Plan: learn the code, literature, and scope first
 
@@ -119,7 +139,8 @@ Writing chain, in order — science first, anti-slop last:
 
 ### Stage 6 — Maintain: memory, sessions, provenance
 
-No skills on the pstack map; here memory keeps the next session honest.
+pstack leaves this stage empty. i filled it with memory skills, because
+my sessions kept forgetting decisions i had already made.
 
 | Task | Skill | When | Tool / model |
 |---|---|---|---|
@@ -132,8 +153,9 @@ No skills on the pstack map; here memory keeps the next session honest.
 
 ### Agent CLI combat — who attacks whom
 
-The author never grades their own work. Defaults (override in
-`setup-viti1igo-mode`); full rules in `skills/agent-cli-combat`:
+i never let the author grade their own work. these are my defaults.
+override them in `setup-viti1igo-mode`. full rules live in
+`skills/agent-cli-combat`:
 
 | CLI | Headless call | Role | Pool rule |
 |---|---|---|---|
@@ -143,40 +165,41 @@ The author never grades their own work. Defaults (override in
 | Codex | `codex exec "<brief>"` | Rival builder, attacks by rebuilding | Subscription (Astra class) |
 | Antigravity | `agy -p "<brief>"` (verify flag on machine) | Extra family, claims/documents | Subscription |
 
-Rules: freeze the target, disjoint briefs per failure class,
-provable findings only, attackers read-only, no author's conclusion
-upfront, log date/CLI/model/brief/verdict. No on-demand or API spend
-without explicit approval; exhausted pool stops that combatant and
+my rules for a fight: freeze the target first. give each attacker a
+different failure class to hunt. findings need proof. attackers stay
+read-only and they do not get my conclusion upfront. log the date, CLI,
+model, brief, and verdict. i do not spend on-demand or API money without
+saying so explicitly. when a pool runs out, that combatant stops and
 the report says so.
 
 ## Model routing (defaults, override in setup)
 
-- Writing code and pipelines: the strongest available coding model in the
-  main harness (Codex/Astra class).
-- Code review: an independent reviewer model (Opus class), never the author.
-- Verification spam: Cursor CLI agents on the included first-party pool
-  (Grok xhigh class) in parallel; a small number of other-family checkers
-  (Opus / Astra class) for diversity.
-- No on-demand or API spend without explicit approval. When a pool runs
-  out, stop and report.
+i write code and pipelines with the strongest coding model i have in
+the main harness, Codex/Astra class right now. review goes to an
+independent model, Opus class, and never to the author. for verification
+spam i run Cursor CLI agents in parallel on the included first-party
+pool, Grok xhigh class, then add one or two other-family checkers so
+the blind spots differ. no on-demand or API spend without my explicit
+approval. a pool runs out, the work stops, and i hear about it.
 
-Run `/setup-viti1igo-mode` to record your models, pools, and budgets.
+run `/setup-viti1igo-mode` to record your own models, pools, and budgets.
 
 ## Rules that never bend
 
-- Name the skill before using it; if it is unavailable, say so.
-- Every number in a report traces to a file, run, or ledger entry.
-- Date every note; record tool versions and threshold choices where the
-  work lives.
-- Confirm exact scope before edits that span files, tabs, or folders.
-- Public output carries no personal, collaborator, or project-management
-  material. Sources are cited; commit messages stay plain.
-- The human must be able to explain the science. AI is a tool, not an alibi.
+- name the skill before using it. if it is unavailable, say so.
+- every number i report traces to a file, a run, or a ledger entry.
+- date every note. record tool versions and threshold choices where the
+  work lives, not in my head.
+- confirm the exact scope before edits that span files, tabs, or folders.
+- public output carries no personal, collaborator, or project-management
+  material. cite sources. keep commit messages plain.
+- i have to be able to explain the science myself. the agent is a tool.
+  it is not an alibi.
 
 ## Skill index (2026-12-28)
 
-The stage tables above are the index: every skill in `skills/` and
-`vendor/` appears exactly where it is used. Original skills:
+The stage tables above are the index. every skill in `skills/` and
+`vendor/` appears where i use it. Original skills:
 `viti1igo-mode` (router, 9 playbooks incl. `code-audit`),
 `setup-viti1igo-mode`, stage skills `how-code-works`,
 `why-code-exists`, `teach-it-simply`, `figure-it-out`,
@@ -186,7 +209,7 @@ The stage tables above are the index: every skill in `skills/` and
 `research-figures`, `research-statistics`, `slide-design`,
 `simplify-review`, `make-it-easy-to-review`.
 
-The owner's full local skills hub (55 entries) is included in
+My full local skills hub (55 entries) is included in
 `skills/` as canonical copies: 20 `nature-*`, 17 agentmemory/session,
 9 AutoResearchClaw/domain, `humanizer`, `stop-slop`, `graphify`,
 `impeccable`, `mermaid-theme`, `learned`,
@@ -205,3 +228,6 @@ thermo-nuclear-code-quality-review and the stage 5 PR skills
 are not in pstack; they belong to other Cursor plugins. Their jobs are
 covered here by `ponytail-review` + `interrogate` structure brief
 (harsh review) and `make-it-easy-to-review` (reviewer-ready report).
+
+find me on X: [@viti1igo](https://x.com/viti1igo). if a skill here
+saves you an afternoon, tell me which one.
