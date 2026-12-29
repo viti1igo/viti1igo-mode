@@ -14,3 +14,5 @@ Steps: todo list -> stage skills in order -> verification -> evidence report.
 - Audit the fix: `code-audit` — `blast-radius` (what else moves),
   `interrogate` / `agent-cli-combat` hostile brief on the diff,
   `ponytail-review` simplicity last.
+
+Quota/model note: Astra Max orchestrates, Terra-class reads, Sol codes, lower-tier models execute, Opus/Astra high-thinking quota only for verification. Default swarm Sol/Terra/Sonnet cross-check; other agent CLIs optional only. Spawn approval gate: roster (count, model+version, source/pool, task, quota) approved before spawning.

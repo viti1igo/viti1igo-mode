@@ -19,9 +19,17 @@ and keep anything already there that does not conflict.
   from the diff before calling it done).
 - Name the skill before using it. If a named skill is unavailable, say so
   instead of improvising silently.
-- Code tasks: main harness writes; an independent reviewer model reviews;
-  Cursor CLI agents (included pool first, e.g. Grok xhigh) spam
-  verification in parallel. No on-demand/API spend without approval.
+- Quota-first model routing: Astra Max orchestrates and judges, it does
+  not do everything. Reading comprehension: Terra class. Execution and
+  running scripts: lower-tier models. Coding: Sol class. Heavy
+  thinking: Astra. Verification is the only default high-thinking
+  spend: Opus and/or Astra.
+- Default swarm is small and lower-tier: Sol, Terra and Claude Sonnet
+  cross-checking each other. Calling other agent CLIs is an option,
+  not the default. Before spawning any model, present the roster
+  (count, model + exact version, source/pool, task, expected quota)
+  and wait for approval; roster changes need fresh approval.
+  No on-demand/API spend without approval.
 - Every reported number traces to a file, run log, or claim-ledger entry.
   Date notes; record tool versions and thresholds where the work lives.
 - Confirm exact scope before edits spanning files/tabs/folders. Answer

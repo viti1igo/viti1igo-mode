@@ -33,20 +33,20 @@ if unavailable, say so plainly.
    `figure-it-out` -> `show-me-your-work`. Fuzzy scope:
    `grill-with-docs` / `to-spec` (vendor/mattpocock).
 2. Design — settle the shape. `architect` types/contracts first.
-   Costly choice: `arena`, or `agent-cli-combat` arena variant (rival
-   CLIs build, a fourth family judges). Hostile design read:
-   `interrogate`.
+   Costly choice: `arena` with lower-tier models by default;
+   `agent-cli-combat` arena variant (rival CLIs) only as an approved
+   option. Hostile design read: `interrogate`.
 3. Build — small and test-first. `ponytail` (vendor) while writing:
    smallest complete change. `tdd-research` failing check first.
    Domain: `biology-biopython`, `chemistry-rdkit`. Clean the diff:
    `deslop`, `simplify-review`.
 4. Verify / audit — attack it. `code-audit` routes by fear:
-   correctness `interrogate` + `agent-cli-combat` (Cursor / Claude /
-   Codex / Antigravity CLIs headless, disjoint briefs, provable
-   findings only), breakage `blast-radius`, numbers
+   correctness `interrogate` with a small lower-tier swarm (Sol /
+   Terra / Claude Sonnet cross-checking, disjoint briefs, provable
+   findings only); `agent-cli-combat` with other CLIs is an approved
+   option, not the default. Breakage `blast-radius`, numbers
    `benchmark-checklist` + `claim-ledger` tracing, simplicity
-   `ponytail-review`. Parallel spam: `verification-swarm` on the
-   included Cursor first-party pool. Reusable checker:
+   `ponytail-review`. Reusable checker:
    `create-verification-skill` / `maintain-verification-skill`.
 5. Report — write, figure, present. Writing chain: `claim-ledger` ->
    `research-writing` / `nature-writing` / `scientific-writing` ->
@@ -62,16 +62,28 @@ if unavailable, say so plainly.
    memory system itself, `commit-context` / `commit-history` for
    provenance. Dated notes; decisions recorded where work lives.
 
-## Model routing
+## Quota-first model routing (2026-12-29)
 
-Main harness (Codex/Astra class) writes code and pipelines. Code tasks
-and code review route to an independent reviewer family (Opus class),
-never the author. Verification spam: Cursor CLI agents on the included
-first-party pool (Grok xhigh class) in parallel, disjoint briefs; a
-few other-family checkers (Opus / Astra via Cursor other-models pool,
-Claude Code, Codex, Antigravity CLIs) sparingly for diversity — see
-`agent-cli-combat`. No on-demand or API spend without explicit
-approval; exhausted pool = stop and report.
+The goal is quota optimisation, not maximum firepower. High-thinking
+quota is spent on verification and genuinely hard reasoning, nowhere else.
+
+- Astra Max orchestrates; it does not do everything itself. It decomposes
+  the task, assigns each piece to a fitting model, and judges results.
+- Reading comprehension, summarising, inventory, running scripts and
+  other execution: lower-tier models (Terra class for reading, Sol /
+  Terra / Sonnet class for execution).
+- Coding: Sol class builds. Heavy thinking / hard design decisions:
+  Astra. Verification: Opus and/or Astra, the only place high-thinking
+  quota is spent by default.
+- Default swarm is small and lower-tier: Sol, Terra and Claude Sonnet
+  cross-checking each other with disjoint briefs. Calling other agent
+  CLIs (Cursor, Claude Code, Codex, Antigravity) is an option for
+  high-stakes diversity, never the default.
+- Spawn approval gate: before spawning any model, present the roster —
+  how many agents, each model and exact version, its source/pool, its
+  task, and expected quota cost — and wait for approval. A roster
+  approved for a run covers that run; changing count, model, version or
+  source needs fresh approval. This protects token limits.
 
 ## Finish
 

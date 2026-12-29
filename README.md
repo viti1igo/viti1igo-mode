@@ -80,8 +80,8 @@ it. if it is unavailable, say so out loud.
 |---|---|---|---|
 | Sketch types/contracts first | `architect` (also vendor/pstack) | Before writing code | Main harness (Astra class) |
 | Rival designs, pick on evidence | `arena` (also vendor/pstack) | Costly/uncertain choice | 2–3 models, same inputs |
-| Rival CLIs build, fourth judges | `agent-cli-combat` arena variant | Design choice worth real pool | Codex vs Claude vs Cursor CLI, judge = other family |
-| Attack the design | `interrogate` (also vendor/pstack) | Before building on it | Other-family models |
+| Rival versions build, judge decides | `arena`; `agent-cli-combat` arena variant (optional) | Design choice worth real pool | Default: lower-tier models (Sol/Terra/Sonnet), approved roster; other CLIs only if approved |
+| Attack the design | `interrogate` (also vendor/pstack) | Before building on it | Lower-tier cross-check by default; high-thinking only for hard calls |
 | Research workflow frame | `research-workflow`, `researchclaw`, `a-evolve` | Analysis project / autonomous pipeline | Main harness |
 | Harness construction | `agent-harness-construction` (vendor/ecc), `setup-viti1igo-mode` | New project/machine setup | Main harness |
 
@@ -101,9 +101,9 @@ it. if it is unavailable, say so out loud.
 | Task | Skill | When | Tool / model |
 |---|---|---|---|
 | Route the audit by fear | `code-audit` | Any "audit/review this code" | Router; see its table |
-| Hostile correctness attack | `interrogate` | Diff/design/claim that matters | Other-family models |
-| CLI combat (arena for verification) | `agent-cli-combat` | Before reporting; agreement feels too easy | Cursor CLI spam + Claude/Codex/Antigravity checkers, disjoint briefs |
-| Parallel verification spam | `verification-swarm`; `swarm` (vendor/pstack) | Many failure classes at once | Cursor CLI, included first-party pool (Grok xhigh), `--trust` headless |
+| Hostile correctness attack | `interrogate` | Diff/design/claim that matters | Sol/Terra/Sonnet cross-check; Opus/Astra verification for high stakes |
+| CLI combat (optional, not default) | `agent-cli-combat` | High stakes; agreement feels too easy; roster approved | Other CLIs only when approved; default swarm is lower-tier |
+| Small verification swarm | `verification-swarm`; `swarm` (vendor/pstack) | Several failure classes at once | Default Sol/Terra/Sonnet cross-check, approved roster first |
 | Simplicity / quality audit | `ponytail-review` (vendor) | Over-engineering, harsh structural review (thermo-nuclear equivalent with `interrogate` structure brief) | Independent reviewer (Opus class) |
 | What could this break | `blast-radius` (vendor/pstack) | Callers, downstream figures/claims | Main + checker |
 | Sanity-check speed/scale numbers | `benchmark-checklist` (vendor/pstack) | Performance claim | Main harness |
@@ -129,7 +129,7 @@ Writing chain, in order — science first, anti-slop last:
 | Paper -> patent draft | `nature-paper-to-patent` | Invention disclosure | Main harness |
 | Shared nature references | `nature-shared` | Support package for nature-* | — |
 | Remove AI tells | `humanizer` -> `stop-slop` -> `unslop` | Final pass only | Main harness |
-| Hostile overclaim read | `interrogate` / `agent-cli-combat` overclaim brief | Before sending to supervisor/journal | Other family |
+| Hostile overclaim read | `interrogate`; `agent-cli-combat` overclaim brief (optional) | Before sending to supervisor/journal | Lower-tier first; Opus/Astra for final verification |
 | Statistics for claims | `research-statistics`, `nature-statistics`, `statistical-reporting` | Effect sizes, uncertainty, APA reporting | Main harness |
 | Publication figures | `research-figures`, `nature-figure`, `scientific-visualization` | One message, traced data, stats on figure | Main harness |
 | Diagrams / design polish | `mermaid-theme` (plugin), `impeccable`, `graphify` | Flowcharts, UI/design critique | Main harness |
@@ -152,19 +152,20 @@ my sessions kept forgetting decisions i had already made.
 | Memory system itself | `agentmemory-agents`, `agentmemory-architecture`, `agentmemory-config`, `agentmemory-hooks`, `agentmemory-mcp-tools`, `agentmemory-rest-api`, `write-agentmemory-skill` | Install/configure/extend agentmemory | Main harness |
 | Placeholder | `learned` | Empty in the local hub, kept as-is | — |
 
-### Agent CLI combat — who attacks whom
+### Agent combat — who attacks whom
 
-i never let the author grade their own work. these are my defaults.
-override them in `setup-viti1igo-mode`. full rules live in
-`skills/agent-cli-combat`:
+i never let the author grade their own work. but combat is not the
+default and it is not spam. the default swarm is small and lower-tier:
+Sol, Terra and Claude Sonnet cross-checking each other with disjoint
+briefs. calling other agent CLIs (Cursor, Claude Code, Codex,
+Antigravity) is an option i approve for high-stakes diversity, not a
+reflex. full rules live in `skills/agent-cli-combat`.
 
-| CLI | Headless call | Role | Pool rule |
-|---|---|---|---|
-| Cursor CLI | `cursor-agent --trust -p "<brief>" --model grok-4.7-xhigh-fast` | Spam attacker, parallel disjoint briefs | Included first-party pool; burn first |
-| Cursor CLI other-family | `--model claude-opus-5-6-max` / `--model gpt-6.3-astra-max` | Diversity checker, 1–2 runs | Other-models pool at API rates; sparing |
-| Claude Code | `claude -p "<brief>"` | Independent code reviewer (Opus class) | Subscription; never the author |
-| Codex | `codex exec "<brief>"` | Rival builder, attacks by rebuilding | Subscription (Astra class) |
-| Antigravity | `agy -p "<brief>"` (verify flag on machine) | Extra family, claims/documents | Subscription |
+before anything spawns, i approve the roster: how many agents, each
+model and exact version, its source and pool, its task, and what it
+should cost. a roster approved for one run covers that run. changing
+the count, model, version or source means asking again. that gate is
+what protects my token limits.
 
 my rules for a fight: freeze the target first. give each attacker a
 different failure class to hunt. findings need proof. attackers stay
@@ -175,13 +176,24 @@ the report says so.
 
 ## Model routing (defaults, override in setup)
 
-i write code and pipelines with the strongest coding model i have in
-the main harness, Codex/Astra class right now. review goes to an
-independent model, Opus class, and never to the author. for verification
-spam i run Cursor CLI agents in parallel on the included first-party
-pool, Grok xhigh class, then add one or two other-family checkers so
-the blind spots differ. no on-demand or API spend without my explicit
-approval. a pool runs out, the work stops, and i hear about it.
+quota first. Astra Max orchestrates; it does not do everything itself.
+it breaks the task down, hands each piece to a model that fits, and
+judges what comes back. reading comprehension goes to a lower-tier
+model, Terra class. execution and running scripts go to lower-tier
+models too. coding goes to Sol class. Astra itself is for heavy
+thinking and hard design calls. Opus and Astra high-thinking quota is
+spent on verification, because that is where being wrong costs me.
+
+| Work | Default model tier |
+|---|---|
+| Orchestration, decomposition, judging | Astra Max |
+| Reading comprehension, summarising, inventory | Terra / lower tier |
+| Execution, running scripts, mechanical transforms | Sol / Terra / Sonnet |
+| Coding | Sol |
+| Heavy thinking, hard design decisions | Astra |
+| Verification (the high-thinking spend) | Opus and/or Astra |
+| Default cross-check swarm | Sol + Terra + Claude Sonnet, small, approved roster |
+| Other agent CLIs | Optional only, approved roster, high stakes |
 
 run `/setup-viti1igo-mode` to record your own models, pools, and budgets.
 

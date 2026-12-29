@@ -14,7 +14,7 @@ correctness before simplicity, breakage before beauty.
 | Fear | Skill | Where | Lens |
 |---|---|---|---|
 | Over-engineered, bloated, YAGNI | `ponytail` (while writing) / `ponytail-review` (after) | `vendor/ponytail`, `vendor/ponytail-review` | Smallest change that fully solves it; every line must earn its place |
-| Wrong logic, silent data corruption | `interrogate` + `agent-cli-combat` | `skills/` | Other model families attack the diff; provable findings only |
+| Wrong logic, silent data corruption | `interrogate`; `agent-cli-combat` optional | `skills/` | Default Sol/Terra/Sonnet cross-check; other CLIs only with approved roster; provable findings only |
 | Harsh structural review (thermo-nuclear equivalent) | `ponytail-review` + `interrogate` with a structure brief | `vendor/` + `skills/` | Architecture, coupling, hidden state, error paths — no politeness discount |
 | Change breaks something elsewhere | `blast-radius` | `vendor/pstack/blast-radius` | Callers, consumers, downstream numbers that move |
 | Speed / scale numbers are fantasy | `benchmark-checklist` | `vendor/pstack/benchmark-checklist` | Sanity-check the measurement before believing it |
@@ -27,8 +27,10 @@ correctness before simplicity, breakage before beauty.
 
 1. Freeze the target (commit or snapshot). Audit a moving diff and
    every finding expires.
-2. Correctness first: `interrogate` / `agent-cli-combat` with disjoint
-   briefs. A simple wrong program is still wrong.
+2. Correctness first: `interrogate` with a small lower-tier swarm
+   (Sol/Terra/Sonnet cross-check, disjoint briefs); escalate to
+   `agent-cli-combat` only with an approved roster. A simple wrong
+   program is still wrong.
 3. Breakage: `blast-radius` on anything with callers or downstream
    results. In research code, downstream means figures and claims.
 4. Numbers: `benchmark-checklist` for performance claims;
@@ -42,12 +44,19 @@ correctness before simplicity, breakage before beauty.
 ## Rules
 
 - The author model never audits its own diff alone. At least one lens
-  runs on a different model family (see `agent-cli-combat`).
+  runs on a different model. Default cross-check is lower-tier
+  (Sol/Terra/Sonnet); other agent CLIs are an approved option, not
+  the default (see `agent-cli-combat`).
+- Spawn approval gate: present count, model + exact version, source/
+  pool, task and expected quota before spawning anything; wait for
+  approval. Roster changes need fresh approval.
+- Quota routing: Astra Max orchestrates and judges, Terra-class reads,
+  Sol codes, lower-tier models execute/run scripts, Opus/Astra
+  high-thinking quota is spent on verification.
 - Findings are provable or discarded: failing check, counterexample,
   untraced number, broken caller. Taste is labelled taste.
 - Audit output is a report a busy human can check without opening
   links: finding, evidence, severity, fix or refutation inline
   (`make-it-easy-to-review`).
-- No paid overflow: audits burn included pools first (Cursor first-party
-  spam), other-family checkers sparingly, stop and report when a pool
-  is exhausted.
+- No paid overflow and no spam: small approved rosters, included pools
+  only, stop and report when a pool is exhausted.

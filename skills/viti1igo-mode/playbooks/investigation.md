@@ -16,3 +16,5 @@ Steps: todo list -> stage skills in order -> verification -> evidence report.
 - Lookup: `skill-lookup`, `prompt-lookup` when the missing piece is a
   skill or prompt, not knowledge.
 - Answer with citations; mark inference; list what cannot be answered.
+
+Quota/model note: Astra Max orchestrates, Terra-class reads, Sol codes, lower-tier models execute, Opus/Astra high-thinking quota only for verification. Default swarm Sol/Terra/Sonnet cross-check; other agent CLIs optional only. Spawn approval gate: roster (count, model+version, source/pool, task, quota) approved before spawning.

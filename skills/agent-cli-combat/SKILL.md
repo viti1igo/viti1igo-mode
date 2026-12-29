@@ -1,6 +1,6 @@
 ---
 name: agent-cli-combat
-description: Spawn other agent CLIs headless (Cursor, Claude Code, Codex, Antigravity) to attack a diff, result, or claim arena-style; different model families combat, provable findings only. Stage 2/4 verification.
+description: Optional escalation — spawn other agent CLIs headless (Cursor, Claude Code, Codex, Antigravity) to attack a diff, result, or claim arena-style, only with an approved roster. Default swarm is lower-tier Sol/Terra/Sonnet cross-check. Stage 2/4 verification.
 ---
 
 # Agent CLI combat
@@ -13,22 +13,41 @@ judged on proof.
 
 ## When to use
 
-- A diff, pipeline output, figure, or manuscript claim that matters.
+This is an option, not the default. The default verification swarm is
+small and lower-tier: Sol, Terra and Claude Sonnet cross-checking each
+other with disjoint briefs (see `verification-swarm`). Escalate to
+other agent CLIs only when:
+
+- A diff, pipeline output, figure, or manuscript claim is high-stakes.
 - Before reporting results to a supervisor, reviewer, or journal.
-- When one checker agreeing feels too easy. Agreement from the same
-  family is weak evidence; survival across families is stronger.
+- One checker agreeing feels too easy and family diversity is worth pool.
 
 Not for trivial changes. Combat costs pool; spend it where being wrong
 is expensive.
 
-## Combatants (defaults, override in setup-viti1igo-mode)
+## Spawn approval gate (quota protection)
+
+Before spawning any model — default swarm included — present the roster
+and wait for approval: how many agents, each model and exact version,
+its source/pool, its task/brief, and expected quota cost. A roster
+approved for a run covers that run; changing count, model, version or
+source needs fresh approval. No silent spawning, no spam.
+
+## Model routing inside a round
+
+Astra Max orchestrates and judges; it does not do everything itself.
+Reading comprehension and execution/scripts: lower-tier models (Terra
+class reading; Sol/Terra/Sonnet execution). Coding: Sol class. Heavy
+thinking: Astra. Verification is the only default high-thinking spend:
+Opus and/or Astra check the result. Goal: quota optimisation.
+
+## Combatants (options, only if the approved roster names them)
 
 | CLI | Headless call | Role | Pool / cost rule |
 |---|---|---|---|
-| Cursor CLI | `cursor-agent --trust -p "<brief>" --model grok-4.7-xhigh-fast` | Spam attacker: many parallel workers, disjoint briefs | Included first-party pool. Burn this first. |
-| Cursor CLI, other-family | `cursor-agent --trust -p "<brief>" --model claude-opus-5-6-max` or `--model gpt-6.3-astra-max` | Diversity checker, 1–2 runs | Other-models pool, priced at API rates against the included pool. Sparing. |
-| Claude Code | `claude -p "<brief>"` | Independent code reviewer (Opus class); code tasks route here | Subscription. Never the author of the code under attack. |
-| Codex | `codex exec "<brief>"` | Rival builder / second implementation; attacks by rebuilding differently | Subscription. Astra class. |
+| Cursor CLI | `cursor-agent --trust -p "<brief>" --model <approved-model>` | Extra-family attacker, disjoint brief | Included pool only; model/version from approved roster |
+| Claude Code | `claude -p "<brief>"` | Independent reviewer; Sonnet default, Opus for verification | Subscription. Never the author of the code under attack. |
+| Codex | `codex exec "<brief>"` | Rival builder / second implementation | Subscription; Sol coding, Astra heavy thinking/verification |
 | Antigravity | `agy -p "<brief>"` (or its headless equivalent) | Extra family for claims and documents | Subscription. Verify the flag on the machine before relying on it. |
 
 Check each CLI exists and is logged in before the round
@@ -78,7 +97,7 @@ survived, and what nobody checked.
 
 ## Arena variant (design combat)
 
-For a costly design choice, combatants build instead of attack: two or
-three CLIs implement rival versions from the same spec and inputs
-(`arena`), then a fourth, different-family CLI judges on pre-declared
+For a costly design choice, rival versions build from the same spec
+(`arena`) — lower-tier models by default, other CLIs only if the
+approved roster names them — then Astra/Opus judges on pre-declared
 criteria. Keep the losing versions' lessons in the decision log.
