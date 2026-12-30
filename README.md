@@ -141,7 +141,12 @@ Writing chain, in order — science first, anti-slop last:
 ### Stage 6 — Maintain: memory, sessions, provenance
 
 pstack leaves this stage empty. i filled it with memory skills, because
-my sessions kept forgetting decisions i had already made.
+my sessions kept forgetting decisions i had already made. since
+2026-12-31 that includes brainmaxxing (poteto/brainmaxxing, MIT): a
+markdown Obsidian `brain/` vault the agent reads at session start and
+writes to when it learns, with a reflect / ruminate / meditate loop.
+canonical loop skills are in `skills/`, upstream originals, starter
+vault and hooks in `vendor/brainmaxxing/`.
 
 | Task | Skill | When | Tool / model |
 |---|---|---|---|
@@ -149,6 +154,7 @@ my sessions kept forgetting decisions i had already made.
 | Lessons from corrections | `lesson`, `memory-discipline` | User corrects; session loop | agentmemory |
 | Session resume / summary | `handoff` (skills/ + vendor/mattpocock variant), `recap`, `session-history` | Resume, "what did we do" | agentmemory |
 | Commit provenance | `commit-context`, `commit-history` | Why is this line like this | git + agentmemory |
+| Persistent brain vault + learning loop | `brainmaxxing` (router/install), `brain`, `reflect`, `ruminate`, `meditate`; `plan`, `review` (vendor/brainmaxxing only) | Project memory setup; session end / correction (`reflect`); periodic history mining (`ruminate`); vault + skill audit (`meditate`) | Main harness, Obsidian |
 | Memory system itself | `agentmemory-agents`, `agentmemory-architecture`, `agentmemory-config`, `agentmemory-hooks`, `agentmemory-mcp-tools`, `agentmemory-rest-api`, `write-agentmemory-skill` | Install/configure/extend agentmemory | Main harness |
 | Placeholder | `learned` | Empty in the local hub, kept as-is | — |
 
@@ -209,7 +215,7 @@ run `/setup-viti1igo-mode` to record your own models, pools, and budgets.
 - i have to be able to explain the science myself. the agent is a tool.
   it is not an alibi.
 
-## Skill index (2026-12-28)
+## Skill index (2026-12-28, brainmaxxing added 2026-12-31)
 
 The stage tables above are the index. every skill in `skills/` and
 `vendor/` appears where i use it. Original skills:
@@ -230,7 +236,9 @@ My full local skills hub (55 entries) is included in
 `lauren-tan-slide-design`, `prompt-lookup`, `skill-lookup`.
 Vendored in `vendor/`: pstack stage skills, mattpocock process
 skills, ECC research/verification skills, `ponytail` +
-`ponytail-review`, `nature-skills` licence. Duplicates removed; the `skills/` copy is canonical.
+`ponytail-review`, `nature-skills` licence, and brainmaxxing
+(brain/reflect/ruminate/meditate canonical in `skills/`,
+plan/review + starter vault + hooks vendor-only). Duplicates removed; the `skills/` copy is canonical.
 Attribution in `NOTICE.md`, licences in `docs/sources.md`, adaptations
 in `vendor/MODIFICATIONS.md`.
 

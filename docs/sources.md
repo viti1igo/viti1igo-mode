@@ -15,6 +15,10 @@ Structure and stage ideas were informed by, not copied from:
   pack blindly.
 - Matt Pocock skills (mattpocock/skills): small composable process skills,
   grilling a plan before building, specs before tickets, TDD in slices.
+- Brainmaxxing by Lauren Tan (poteto), MIT:
+  https://github.com/poteto/brainmaxxing — persistent markdown
+  Obsidian brain vault, reflect/ruminate/meditate learning loop,
+  plan/review support skills, session hooks.
 - Slide language: design system extracted from frames of Lauren Tan's
   "All Code Is Slop (Except Mine)" talk; no slide content copied.
 
@@ -31,6 +35,7 @@ All SKILL.md text in this repo is original writing for a research workflow.
 | blader/humanizer | MIT | humanizer | |
 | hardikpandya/stop-slop | MIT | stop-slop + references | |
 | DietrichGebert/ponytail | MIT | ponytail, ponytail-review | |
+| poteto/brainmaxxing (Lauren Tan) | MIT | brain, reflect, ruminate, meditate, plan, review, starter brain/ vault, hooks | added 2026-12-31, commit ec4d8e4; png excluded; plan/review vendor-only |
 
 Install pointers for anything not vendored: use upstream repos directly
 (`npx skills add <owner>/<repo>`), e.g. full pstack, full ECC, nature

@@ -1,4 +1,4 @@
-# Modifications (2026-12-28)
+# Modifications (2026-12-28, brainmaxxing added 2026-12-31)
 
 Vendored skills are kept close to upstream so updates stay easy. Adaptation
 to this research workflow happens in the original router/playbooks
@@ -17,5 +17,13 @@ to this research workflow happens in the original router/playbooks
   (licence unclear), install from upstream if needed.
 - humanizer + stop-slop run after drafting, facts unchanged.
 - ponytail/ponytail-review = code-audit simplification pass.
+- brainmaxxing (2026-12-31): upstream kept verbatim in
+  `vendor/brainmaxxing/` (png excluded). Canonical copies of
+  brain/reflect/ruminate/meditate in `skills/`; plan/review stay
+  vendor-only so their generic triggers do not collide with
+  figure-it-out / code-audit. Original `skills/brainmaxxing` router
+  adapts install to this workflow: one source of truth (symlink to
+  an existing docs/obsidian vault, never a second copy), dated
+  notes, human approval before meditate changes skills.
 - Model routing, dated notes, claim ledger, explain-the-science rules are
   original additions in `skills/`.

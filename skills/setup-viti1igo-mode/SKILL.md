@@ -17,3 +17,7 @@ description: Configure models, pools, budgets and harness links for viti1igo-mod
    Login is done by the human in the browser; never handle credentials.
 4. Link skills from one hub into each harness; verify one skill loads in
    each. Report conflicts before deleting anything.
+5. Optional per project: `brainmaxxing` persistent memory — install
+   the `brain/` vault, loop skills and hooks from
+   `vendor/brainmaxxing/`; symlink to an existing docs vault instead
+   of creating a second source of truth.

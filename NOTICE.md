@@ -1,4 +1,4 @@
-# NOTICE (2026-12-28)
+# NOTICE (2026-12-28, brainmaxxing added 2026-12-31)
 
 This repo contains original skills (`skills/`, MIT, viti1igo) and vendored
 third-party skills (`vendor/`), redistributed under their licences with
@@ -17,6 +17,14 @@ attribution. See `docs/sources.md` for the licence table and
 - humanizer — Copyright (c) 2025 Siqi Chen, MIT, `vendor/humanizer/LICENSE`
 - stop-slop — Copyright (c) 2025 Hardik Pandya, MIT, `vendor/stop-slop/LICENSE`
 - ponytail — Copyright (c) 2026 DietrichGebert, MIT, `vendor/ponytail/LICENSE`
+- brainmaxxing — Copyright (c) 2026 Lauren Tan, MIT,
+  `vendor/brainmaxxing/LICENSE`, https://github.com/poteto/brainmaxxing
+  Vendored 2026-12-31 at commit ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc:
+  six skills (brain, reflect, ruminate, meditate, plan, review),
+  starter `brain/` vault, `.claude` hooks/settings, CLAUDE.md, README.
+  Binary `brainmaxxing.png` excluded (snapshot push is UTF-8 only).
+  Canonical copies of brain/reflect/ruminate/meditate in `skills/`;
+  plan/review vendor-only (generic-name collision).
 
 ## Local skills hub import (2026-12-28)
 

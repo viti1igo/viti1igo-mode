@@ -60,7 +60,15 @@ if unavailable, say so plainly.
 6. Maintain — memory and sessions. `remember`, `recall`, `lesson`,
    `recap`, `handoff`, `memory-discipline`, agentmemory-* for the
    memory system itself, `commit-context` / `commit-history` for
-   provenance. Dated notes; decisions recorded where work lives.
+   provenance. Brainmaxxing loop (2026-12-31): `brainmaxxing`
+   installs a markdown Obsidian `brain/` vault per project (one
+   source of truth, symlink to an existing docs vault, never a
+   second copy); read it at session start (`brain`), `reflect` at
+   session end and after corrections, `ruminate` occasionally over
+   past transcripts, `meditate` to prune the vault and evolve
+   skills. Vendor `plan` / `review` stay in
+   `vendor/brainmaxxing/`. Dated notes; decisions recorded where
+   work lives.
 
 ## Quota-first model routing (2026-12-29)
 
@@ -91,4 +99,5 @@ Report: what was done, evidence (files, numbers, commands), what was
 verified by whom (skill, CLI, model), what remains open, and the next
 single step. A claim without a traceable source is labelled
 unverified, never smoothed over. Save durable decisions with
-`remember` / `lesson` before closing.
+`remember` / `lesson` before closing; in a brainmaxxing project,
+run `reflect` so the brain vault learns from the session.
